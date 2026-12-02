@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ExerciseController;
 use App\Http\Controllers\SessionSetController;
+use App\Http\Controllers\StatsController;
 use App\Http\Controllers\WorkoutController;
 use App\Http\Controllers\WorkoutSessionController;
 use Illuminate\Support\Facades\Route;
@@ -27,4 +28,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('workout-sessions/{workout_session}/finish', [WorkoutSessionController::class, 'finish']);
     Route::post('workout-sessions/{workout_session}/sets', [SessionSetController::class, 'store']);
     Route::apiResource('session-sets', SessionSetController::class)->only(['update', 'destroy']);
+
+    Route::get('stats', [StatsController::class, 'show']);
 });
