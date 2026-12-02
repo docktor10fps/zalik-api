@@ -12,6 +12,7 @@ class WorkoutSessionResource extends JsonResource
         return [
             'id'          => $this->id,
             'workout_id'  => $this->workout_id,
+            'workout'     => $this->whenLoaded('workout', fn () => WorkoutResource::make($this->workout)),
             'started_at'  => $this->started_at,
             'finished_at' => $this->finished_at,
             'notes'       => $this->notes,

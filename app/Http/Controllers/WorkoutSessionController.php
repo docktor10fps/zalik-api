@@ -35,7 +35,10 @@ class WorkoutSessionController extends Controller
         Gate::authorize('view', $workoutSession);
 
         return response()->json([
-            'workout_session' => WorkoutSessionResource::make($workoutSession->load('sets.exercise')),
+            'workout_session' => WorkoutSessionResource::make($workoutSession->load([
+                'workout.workoutExercises.exercise',
+                'sets.exercise',
+            ])),
         ]);
     }
 

@@ -12,6 +12,7 @@ class WorkoutSessionService
     public function list(User $user): LengthAwarePaginator
     {
         return $user->workoutSessions()
+            ->with('workout')
             ->withCount('sets')
             ->latest('started_at')
             ->paginate();
