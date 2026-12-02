@@ -57,4 +57,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(WorkoutSession::class);
     }
+
+    public function isFriendWith(User $other): bool
+    {
+        return Friendship::between($this, $other)->accepted()->exists();
+    }
 }

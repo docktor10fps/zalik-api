@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ExerciseController;
+use App\Http\Controllers\FriendshipController;
 use App\Http\Controllers\SessionSetController;
 use App\Http\Controllers\StatsController;
 use App\Http\Controllers\WorkoutController;
@@ -30,4 +31,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('session-sets', SessionSetController::class)->only(['update', 'destroy']);
 
     Route::get('stats', [StatsController::class, 'show']);
+    Route::get('users/{user}/stats', [StatsController::class, 'showForUser']);
+
+    Route::apiResource('friendships', FriendshipController::class)->only(['index', 'store', 'destroy']);
+    Route::post('friendships/{friendship}/accept', [FriendshipController::class, 'accept']);
 });
