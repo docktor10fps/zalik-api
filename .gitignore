@@ -6,6 +6,8 @@
 .phpactor.json
 .phpunit.result.cache
 /.codex
+# tinker history: in the container the project folder is the user's home, so ~/.config lands here
+/.config
 /.cursor/
 /.idea
 /.nova
