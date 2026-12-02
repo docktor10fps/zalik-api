@@ -53,4 +53,13 @@ class Exercise extends Model
 
         return $rules;
     }
+
+    // the metric this exercise's personal record is measured by, see ExerciseMetricEnum::recordRank()
+    public function recordMetric(): ExerciseMetricEnum
+    {
+        return collect($this->metrics)
+            ->map(fn (string $metric) => ExerciseMetricEnum::from($metric))
+            ->sortBy(fn (ExerciseMetricEnum $metric) => $metric->recordRank())
+            ->first();
+    }
 }

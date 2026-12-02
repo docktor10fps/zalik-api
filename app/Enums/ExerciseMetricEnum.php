@@ -16,4 +16,16 @@ enum ExerciseMetricEnum: string
             default => ['required', 'integer', 'min:1', 'max:1000000'],
         };
     }
+
+    // when an exercise measures several things, the lowest rank decides what its personal record is:
+    // the heaviest lift, then the longest distance, then the most reps, then the longest hold
+    public function recordRank(): int
+    {
+        return match ($this) {
+            self::WeightKg        => 1,
+            self::DistanceM       => 2,
+            self::Reps            => 3,
+            self::DurationSeconds => 4,
+        };
+    }
 }
