@@ -69,6 +69,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | User Timezone
+    |--------------------------------------------------------------------------
+    |
+    | Times are stored in UTC, but days are counted the way users live them:
+    | a workout at 01:00 in Kyiv belongs to that day, not to the previous
+    | one in UTC. A per-user timezone can replace this later.
+    |
+    */
+
+    'user_timezone' => env('APP_USER_TIMEZONE', 'Europe/Kyiv'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Locale Configuration
     |--------------------------------------------------------------------------
     |
